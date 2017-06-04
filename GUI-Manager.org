@@ -1,6 +1,6 @@
-## GUI Manager
+** GUI Manager
 
-### À propos: 
+*** À propos: 
 Le GUI Manager est une API simple qui permet de facilement créer des guis avec la meilleure performance possible. Il y a **deux types** disponibles: **gui simple** et **gui avancé**.
 Si vous êtes un débutant ou que vous voulez simplement un **gui simple**, choisissez la première option. Sinon, vous pouvez essayer le **gui avancé**.
 
@@ -236,7 +236,7 @@ function ouvrirMenu(p: Player, type: String):
 <details><summary>GUI avancé - Plus de ressources, qui permettent de faire des guis plus rapidement et proprement</summary>
 <br>
 
-### Syntaxes:
+*** Syntaxes:
 Se familiariser avec les syntaxes
 
 <details><summary>Créer/éditer un GUI</summary>
@@ -361,7 +361,7 @@ Valeurs: armor, container, crafting, fuel, outside, quickbar, result
 Si vous utilisez les versions de Bensku, référez vous aux valeurs de [click action](http://bensku.github.io/Skript/classes.html#clickaction) et [inventory action](http://bensku.github.io/Skript/classes.html#inventoryaction) dans sa documentation. TuSKe n'utilise les mêmes valeurs que si vous utilisez une version ancienne.
 </p></details>
 
-### Comment créer un gui
+*** Comment créer un gui
 
 D'abord, ce système de guis utilise un nouveau format pour en créer un : au lieu d'ouvrir l'inventaire puis de formatter les slots, on crée un gui puis on l'ouvre au joueur. 
 Il faut d'abord la base pour le créer:
@@ -417,7 +417,7 @@ create new gui with virtual chest named "Sac à dos":
         set {Variable::%gui-player%::*} to all items of gui-inventory
 ```
 
-### Les event-values de `on inventory click`
+*** Les event-values de `on inventory click`
 Maintenant, vous pouvez utiliser les **event-values** de l'event `on inventory click` même hors de l'event, au cas où vous avez un addon qui a ces event-values.
 ```vbs
 create a gui with virtual chest with 6 rows named "&4Choix de serveur":
@@ -433,7 +433,7 @@ create a gui with virtual chest with 6 rows:
             set gui-cursor-item to air
             # Seuls ces deux expressions peuvent être changées
 ```
-### GUIs globaux
+*** GUIs globaux
 Maintenant vous pouvez créer des guis globaux grâce à un identifiant texte
 ```vbs
 on skript load:
@@ -457,7 +457,7 @@ on quit:
     delete gui "PlayerStats.%player%"
     # Va supprimer le gui et le fermer s'il est ouvert pour un joueur
 ```
-### Editer un GUI
+*** Editer un GUI
 Si vous voulez éditer un gui, en reformattant un slot ou changer les propriétés du gui (plus d'infos dessous), vous pouvez juste utiliser l'effet `edit` au lieu de `create`.
 ```vbs
 command /edit:
@@ -467,7 +467,7 @@ command /edit:
             make gui 0 with diamond sword named "Le serveur PvP est en maintenance." 
 ```
 
-### GUIs avec forme
+*** GUIs avec forme
 Pour rendre vos guis simples et modulable, vous pouvez utiliser des formes. Ces formes utilisent le même concept que **les formes des recettes de craft** : un caractère représente un slot d'un inventaire. Avec ça, il devient plus simple de faire des **guis dynamiques personnalisés**.
 ```vbs
 #syntax: create [a] [new] gui [[with id] %string%] with %inventory% [and shape %strings%]
@@ -487,7 +487,7 @@ create a gui with virtual chest and shape {_forme::*}:
 ```
 Regardez les exemples dessous pour en voir l'utilité.
 
-### Changer les propriétés d'un GUI
+*** Changer les propriétés d'un GUI
 Ces effets vous aideront à changer l'inventaire du GUI proprement. Vous devez les utiliser dans `(edit|change) %gui inventory%` (Il n'est pas nécessaire de changer lors de la création).
 NDLR : la phrase entre parenthèses est possiblement incorrecte, la phrase originale en anglais n'ayant pas trop de sens
 ```vbs
@@ -525,7 +525,7 @@ En utilisant `change gui shape to <...>` on va changer les items et les actions 
 C'est comme utiliser les deux syntaxes précédentes à la fois.
 
 
-### Choses à savoir:
+*** Choses à savoir:
 * On ne peut pas utiliser des event-values dans le code à exécuter en cas de click
     * Pour éviter ça, utilisez une variable temporaire
         ```vbs
@@ -555,9 +555,9 @@ C'est comme utiliser les deux syntaxes précédentes à la fois.
                             add 1 to {_var}
                             send "%{_var}%"
                             # tous les slots débuteront avec une valeur de 1, mais les valeurs augmenteront indépendemment entre chaque slot
-        ```
+```
 
-### Examples de code :
+*** Examples de code :
 
 <details><summary>À faire</summary>
 <br>
